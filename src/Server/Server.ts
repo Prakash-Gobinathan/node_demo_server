@@ -3,7 +3,7 @@ import express from "express";
 import cors from "cors"
 // import connectD from "../Config/Config";
 import connectDB from "../Config/Config";
-import userRouter from "../Module/User/user.router";
+import route from "../Router/Router";
 const app = express();
 
 app.use(express.json());
@@ -20,7 +20,7 @@ app.get("/", (req, res) => {
   res.send("MongoDB Local Server Connected 🚀");
 });
 
-app.use("/nodedemo/", userRouter);
+app.use("/nodedemo/", route);
 
 app.listen(5000, () => {
   console.log("🚀 Server running on http://localhost:5000");
